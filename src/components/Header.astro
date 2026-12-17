@@ -1,0 +1,35 @@
+---
+const { current = "home" } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="brand" href="/" aria-label="MG ZS Hybrid Spain, inicio">
+      <span class="brand-mark" aria-hidden="true">MG</span>
+      <span class="brand-name">
+        MG ZS Hybrid Spain
+        <span class="brand-subtitle">La comunidad de propietarios</span>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">☰</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal" data-open="false">
+      <a href="/" aria-current={current === "home" ? "page" : undefined}>Inicio</a>
+      <a href="/guias" aria-current={current === "guides" ? "page" : undefined}>Guías</a>
+      <a href="/revisiones" aria-current={current === "prices" ? "page" : undefined}>Revisiones</a>
+      <a href="https://t.me/mgzshybrid" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a class="nav-cta" href="/revisiones#formulario">Compartir precio</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#primary-nav");
+
+  menuButton?.addEventListener("click", () => {
+    const isOpen = nav?.dataset.open === "true";
+    nav?.setAttribute("data-open", String(!isOpen));
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+  });
+</script>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfmzpQ1XU22ihrxwQqrPDjAW0igwaFT5C2L28jrmw6FSCia1w";
+const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF";
+---
+
+<BaseLayout
+  current="prices"
+  title="¿Cuánto cuestan las revisiones del MG? | MG ZS Hybrid Spain"
+  description="Consulta el informe original de precios de revisiones y comparte el precio de tu taller con el formulario actual."
+>
+  <section class="page-hero">
+    <div class="shell">
+      <p class="breadcrumbs"><a href="/">Inicio</a> / Revisiones</p>
+      <p class="eyebrow">Información compartida por propietarios</p>
+      <h1>¿Cuánto cuestan las<br />revisiones del MG?</h1>
+      <p class="lead">
+        Cada factura o presupuesto que se comparte puede servir de referencia a otro propietario.
+        Consulta el informe y añade tu experiencia en el formulario original.
+      </p>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <div class="shell">
+      <div class="price-intro">
+        <article class="price-note">
+          <h2>Una referencia, no un precio garantizado</h2>
+          <p>
+            El importe puede cambiar según la provincia, el taller, el modelo y las operaciones
+            incluidas. Compara los detalles de cada caso y confirma siempre el alcance con tu
+            concesionario o taller.
+          </p>
+        </article>
+        <aside class="price-warning">
+          <strong>Importante: el formulario actual pide un presupuesto</strong>
+          <p>
+            El campo publicado se llama “Precio Final” y su ayuda indica que se comparta el
+            presupuesto final. El recurso no permite distinguir de forma fiable entre un
+            presupuesto y una factura ya pagada. No interpretamos un presupuesto como un pago.
+          </p>
+        </aside>
+      </div>
+
+      <section class="embed-section" aria-labelledby="report-heading">
+        <div class="embed-head">
+          <div>
+            <p class="eyebrow">Informe original</p>
+            <h2 id="report-heading">Precios compartidos</h2>
+            <p>El informe de Looker Studio se mantiene conectado mediante su inserción original.</p>
+          </div>
+          <a class="button button-secondary" href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF" target="_blank" rel="noopener noreferrer">Abrir informe ↗</a>
+        </div>
+        <div class="embed-card">
+          <iframe
+            class="looker-frame"
+            src={reportUrl}
+            title="Informe de Looker Studio: Presupuesto MG ZS Hybrid+ y Gasolina"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div class="embed-fallback">
+            <span>¿No se muestra el informe en tu navegador?</span>
+            <a href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF" target="_blank" rel="noopener noreferrer">Verlo en Looker Studio ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="embed-section" id="formulario" aria-labelledby="form-heading">
+        <div class="embed-head">
+          <div>
+            <p class="eyebrow">Tu experiencia también cuenta</p>
+            <h2 id="form-heading">Comparte un precio</h2>
+            <p>Se conserva el Google Form existente y su conexión actual. No hemos reconstruido el formulario.</p>
+          </div>
+          <a class="button" href={`${formUrl}/viewform`} target="_blank" rel="noopener noreferrer">Abrir formulario ↗</a>
+        </div>
+        <div class="embed-card">
+          <iframe
+            class="form-frame"
+            src={`${formUrl}/viewform?embedded=true`}
+            title="Formulario original de Google Forms para compartir presupuestos de revisiones"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div class="embed-fallback">
+            <span>El formulario recoge fecha, provincia, taller, número de revisión, modelo y precio indicado.</span>
+            <a href={`${formUrl}/viewform`} target="_blank" rel="noopener noreferrer">Abrir en Google Forms ↗</a>
+          </div>
+        </div>
+        <p class="privacy-note">
+          Las respuestas se envían a Google Forms y siguen el destino configurado por su administrador.
+          Esta web no muestra respuestas individuales ni datos personales de participantes. No se
+          ha cambiado ni consultado la hoja de cálculo vinculada.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

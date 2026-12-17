@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const articles = await getCollection("articulos", ({ data }) => data.status === "publicado");
+const categories = {
+  guias: "Guías y trucos",
+  averias: "Averías y problemas",
+  experiencias: "Experiencias",
+  versiones: "Versiones",
+  documentacion: "Documentación",
+};
+---
+
+<BaseLayout
+  current="guides"
+  title="Guías y experiencias | MG ZS Hybrid Spain"
+  description="Guías, trucos y experiencias de propietarios del MG ZS Hybrid+."
+>
+  <section class="page-hero">
+    <div class="shell">
+      <p class="breadcrumbs"><a href="/">Inicio</a> / Guías</p>
+      <p class="eyebrow">La biblioteca de la comunidad</p>
+      <h1>Guías y experiencias</h1>
+      <p class="lead">
+        Consejos y experiencias compartidas por propietarios, con su nivel de verificación
+        y fecha de actualización. Las aportaciones se revisan antes de publicarse.
+      </p>
+      <label class="search-bar">
+        <span aria-hidden="true">⌕</span>
+        <input id="article-search" type="search" placeholder="Buscar por tema, palabra o categoría…" autocomplete="off" />
+      </label>
+      <p id="search-results" class="search-results" aria-live="polite">
+        {articles.length ? `${articles.length} artículos` : "El contenido se irá incorporando cuando esté revisado."}
+      </p>
+    </div>
+  </section>
+  <section class="section" id="guias">
+    <div class="shell">
+      {articles.length ? (
+        <div class="article-grid" id="article-grid">
+          {articles.map((article) => (
+            <a
+              class="article-card"
+              href={`/articulos/${article.id}/`}
+              data-search={`${article.data.title} ${article.data.description} ${categories[article.data.category]} ${article.data.verification}`.toLocaleLowerCase("es")}
+            >
+              <div class="article-art" aria-hidden="true"><span>✳</span></div>
+              <div class="article-info">
+                <p class="eyebrow">{categories[article.data.category]} · {article.data.verification.replaceAll("-", " ")}</p>
+                <h3>{article.data.title}</h3>
+                <p>{article.data.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state" id="article-grid">
+          <strong>Estamos preparando las primeras guías.</strong><br />
+          La web actual contiene ayudas sobre ADAS, mandos del volante, ruidos, mensajes de error,
+          batería de 12 V, modos de conducción y otros temas. Las iremos pasando aquí tras revisar
+          su contenido y procedencia. Mientras tanto, puedes consultar la
+          {" "}<a class="text-link" href="https://sites.google.com/view/mg-zs-hybrid-spain/ayuda" target="_blank" rel="noopener noreferrer">sección de ayuda actual ↗</a>.
+        </div>
+      )}
+    </div>
+  </section>
+  <section class="section section-white" id="problemas">
+    <div class="shell">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Transparencia editorial</p>
+          <h2>¿Cómo leer una guía?</h2>
+          <p>El estado de cada artículo explica de dónde sale la información y cuánto se ha podido comprobar.</p>
+        </div>
+      </div>
+      <div class="category-grid">
+        <div class="category-card"><span class="category-icon">✓</span><h3>Confirmado</h3><p>Respaldado por documentación o comprobación suficiente.</p></div>
+        <div class="category-card"><span class="category-icon">◎</span><h3>Varias experiencias</h3><p>Observado por distintos propietarios; no equivale a confirmación oficial.</p></div>
+        <div class="category-card"><span class="category-icon">?</span><h3>Por confirmar</h3><p>Información que aún necesita contraste antes de darla por válida.</p></div>
+        <div class="category-card"><span class="category-icon">✎</span><h3>Experiencia personal</h3><p>Lo vivido por una persona propietaria, sin generalizarlo a todos los coches.</p></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>("#article-search");
+    const cards = [...document.querySelectorAll<HTMLElement>(".article-card")];
+    const resultLabel = document.querySelector<HTMLElement>("#search-results");
+    search?.addEventListener("input", () => {
+      const query = search.value.trim().toLocaleLowerCase("es");
+      let visible = 0;
+      for (const card of cards) {
+        const matches = (card.dataset.search ?? "").includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      }
+      if (resultLabel) resultLabel.textContent = query ? `${visible} resultados` : `${cards.length} artículos`;
+    });
+  </script>
+</BaseLayout>

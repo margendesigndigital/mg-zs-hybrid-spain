@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "guias",
+        "averias",
+        "experiencias",
+        "versiones",
+        "documentacion"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "publicado",
+        "pendiente-revision",
+        "pendiente-confirmar",
+        "comparativa-incompleta",
+        "fotografias-pendientes",
+        "necesita-actualizacion"
+      ]
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "confirmado",
+        "varias-experiencias",
+        "por-confirmar",
+        "experiencia-personal"
+      ]
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string"
+    },
+    "pendingInfo": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "photos": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src",
+          "alt"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "category",
+    "status",
+    "verification"
+  ]
+}

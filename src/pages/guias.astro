@@ -47,7 +47,17 @@ const categories = {
               href={`${base}articulos/${article.id}/`}
               data-search={`${article.data.title} ${article.data.description} ${categories[article.data.category]} ${article.data.verification}`.toLocaleLowerCase("es")}
             >
-              <div class="article-art" aria-hidden="true"><span>✳</span></div>
+              <div class="article-art">
+                {article.data.photos[0] ? (
+                  <img
+                    src={article.data.photos[0].src.startsWith("http") ? article.data.photos[0].src : `${base}${article.data.photos[0].src.replace(/^\/+/, "")}`}
+                    alt={article.data.photos[0].alt}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span aria-hidden="true">MG</span>
+                )}
+              </div>
               <div class="article-info">
                 <p class="eyebrow">{categories[article.data.category]} · {article.data.verification.replaceAll("-", " ")}</p>
                 <h3>{article.data.title}</h3>

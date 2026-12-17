@@ -5,6 +5,27 @@ import { siteBase } from "../utils/site";
 const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfmzpQ1XU22ihrxwQqrPDjAW0igwaFT5C2L28jrmw6FSCia1w";
 const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF";
 const gasolineReportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/p_2d24evan1d";
+const currentChecklistSheets = [
+  {
+    src: "https://sites.google.com/sitesv-images-rt/APXyLQekOuGixt0lh0R3ljOWtBcAJdPMvpciKDw4D2yuuYec5qkhWfoeHxK4vcPjbCdNIIolFiE2Mi2uexpxmm4E3f7arsBqj-7Gg0Pyvenu1EIOk0vT8mDzEZMqZd7mLF3Dh1_HWSeyf_8QOlX0VLUib8JBEiyKglWT1LYmE34Y3cNAah0xCvMAaoe1xl11=w16383",
+    alt: "Primera hoja del checklist actual de mantenimiento del vehículo.",
+    label: "Hoja 1 de 3",
+  },
+  {
+    src: "https://sites.google.com/sitesv-images-rt/APXyLQeHK6I6RiLjl90KR0mq68y3ZgicUWW8R76RTDJnvhHh5R8uE9D7X5nkkxHWPpb3uX7tpkcb_w-Xboobb4bFFqyH9YWwreGzwCCVXtchwPrJt8qKYdRjLNC6ozMHKt3nT_LFO4pYdD_dLjBt2It-eiFhKA707DrAXO84_RETm-12Co4akpNfgs8iJSUfvE8=w16383",
+    alt: "Segunda hoja del checklist actual de mantenimiento del vehículo.",
+    label: "Hoja 2 de 3",
+  },
+  {
+    src: "https://sites.google.com/sitesv-images-rt/APXyLQfmin_pgKXcb8DTkparTnRSFCVO9ApP7VdK3XBKu1oPffks5wnrWq_JuEVlthZndbbhk8I40bmu2wjeygAssYlmxPl86mpc25sT0O8kr8W-4oAcQN15PgLsVN2pVo_9bbmQFmdXXIXUVPbaiMmcS-RGXdG6u-ePOTMK0DESqjIh_iE47UtiCo_vcQ9eH8E=w16383",
+    alt: "Tercera hoja del checklist actual de mantenimiento del vehículo.",
+    label: "Hoja 3 de 3",
+  },
+];
+const previousChecklistSheet = {
+  src: `${siteBase}images/original/checklist-original.png`,
+  alt: "Hoja de mantenimiento del vehículo correspondiente al checklist anterior.",
+};
 const base = siteBase;
 ---
 
@@ -97,6 +118,54 @@ const base = siteBase;
         <p class="privacy-note">
           La página original advierte que algunos precios de segundas revisiones pueden incluir
           el cambio de bujías. Confirma qué operaciones incluye cada importe antes de compararlos.
+        </p>
+      </section>
+
+      <section class="maintenance-section" id="checklist" aria-labelledby="checklist-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Mantenimiento del vehículo</p>
+            <h2 id="checklist-heading">Hojas de mantenimiento</h2>
+            <p>Consulta las dos versiones del checklist que se conservaban en la web original.</p>
+          </div>
+        </div>
+        <aside class="price-warning maintenance-warning">
+          <strong>Material de consulta, no un plan oficial verificado</strong>
+          <p>
+            Las operaciones y periodicidades pueden cambiar según el modelo y el año. Comprueba
+            siempre el manual de tu vehículo y confirma el plan aplicable con tu taller.
+          </p>
+        </aside>
+        <p class="privacy-note">
+          Si alguna imagen no se carga, puedes
+          <a href="https://sites.google.com/view/mg-zs-hybrid-spain/mantenimientos/checklist" target="_blank" rel="noopener noreferrer">abrir el checklist en la página original ↗</a>.
+        </p>
+        <div class="maintenance-version">
+          <h3>Checklist actual</h3>
+          <div class="maintenance-gallery">
+            {currentChecklistSheets.map((sheet) => (
+              <figure class="maintenance-sheet">
+                <a href={sheet.src} target="_blank" rel="noopener noreferrer">
+                  <img src={sheet.src} alt={sheet.alt} loading="lazy" />
+                </a>
+                <figcaption>{sheet.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <div class="maintenance-version">
+          <h3>Checklist anterior</h3>
+          <figure class="maintenance-sheet maintenance-sheet-previous">
+            <a href={previousChecklistSheet.src} target="_blank" rel="noopener noreferrer">
+              <img src={previousChecklistSheet.src} alt={previousChecklistSheet.alt} loading="lazy" />
+            </a>
+            <figcaption>Versión anterior de la hoja de mantenimiento.</figcaption>
+          </figure>
+        </div>
+        <p class="privacy-note">
+          La página original recogía una observación de propietarios sobre el cambio de bujías a
+          los 60.000 km. No es una indicación oficial: consulta el intervalo aplicable al vehículo
+          con el manual y el taller.
         </p>
       </section>
 

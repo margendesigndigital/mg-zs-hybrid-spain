@@ -25,27 +25,15 @@ const base = siteBase;
           <div><strong>Con contexto</strong><span>Indicamos qué está verificado</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Ilustración decorativa de un vehículo">
-        <div class="visual-orbit" aria-hidden="true"></div>
-        <span class="visual-label">Un espacio hecho entre todos</span>
-        <svg class="visual-car" viewBox="0 0 600 310" role="img" aria-labelledby="car-title">
-          <title id="car-title">Ilustración original de un coche híbrido</title>
-          <defs>
-            <linearGradient id="body" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#fff8f7" />
-              <stop offset=".55" stop-color="#e7cbd0" />
-              <stop offset="1" stop-color="#b27c87" />
-            </linearGradient>
-          </defs>
-          <path d="M92 196c7-21 25-35 48-40l43-10 45-59c12-16 29-25 49-25h113c25 0 42 13 57 34l39 54 35 17c16 8 25 22 25 41v30c0 12-9 21-21 21h-28a55 55 0 0 0-109 0H212a55 55 0 0 0-109 0H88c-14 0-23-9-23-22v-20c0-10 8-18 27-21Z" fill="url(#body)" stroke="#613740" stroke-width="7" stroke-linejoin="round"/>
-          <path d="m244 94-43 56h118V94h-75Zm90 0v56h163l-39-51c-6-4-13-5-21-5H334Z" fill="#8c6670" stroke="#613740" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M152 171h363M76 212h66m388 0h19" fill="none" stroke="#76525b" stroke-width="7" stroke-linecap="round"/>
-          <path d="M84 226h40m386 0h37" fill="none" stroke="#e35a69" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="158" cy="236" r="44" fill="#28252a"/><circle cx="158" cy="236" r="24" fill="#eee3e5"/><circle cx="158" cy="236" r="9" fill="#a77780"/>
-          <circle cx="438" cy="236" r="44" fill="#28252a"/><circle cx="438" cy="236" r="24" fill="#eee3e5"/><circle cx="438" cy="236" r="9" fill="#a77780"/>
-        </svg>
-        <span class="visual-note">Experiencias reales · información clara</span>
-      </div>
+      <figure class="hero-visual">
+        <img
+          class="hero-photo"
+          src={`${base}images/hero-mg-zs-hybrid.png`}
+          alt="MG ZS Hybrid+ rojo frente a un edificio moderno."
+          fetchpriority="high"
+        />
+        <figcaption class="visual-note">MG ZS Hybrid Spain</figcaption>
+      </figure>
     </div>
   </section>
 

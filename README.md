@@ -44,6 +44,6 @@ El número de respuestas no se muestra porque no se ha podido obtener de forma f
 
 ## Estado de la migración
 
-Se han recuperado y publicado 15 artículos Markdown de las páginas de ayuda, enlaces, accesorios y checklist, y las imágenes públicas asociadas se han copiado a `public/images/original/`. Cada artículo conserva su nivel de verificación y muestra al lector la información pendiente de confirmar. Para retirar un artículo de la web, cambia su estado a `pendiente-revision`.
+Se han recuperado y publicado 14 artículos Markdown de las páginas de ayuda, enlaces y accesorios, y las imágenes públicas asociadas se han copiado a `public/images/original/`. Cada artículo conserva su nivel de verificación y muestra al lector la información pendiente de confirmar. El checklist se presenta como una sección interna de `/revisiones`, con las tres hojas de la versión actual y una hoja de la versión anterior.
 
 La auditoría inicial y el inventario de las integraciones están en [`AUDITORIA.md`](./AUDITORIA.md). No se ha accedido ni se ha cambiado la hoja de cálculo de Google.

@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteBase } from "../../utils/site";
+
+const categoryLabels = {
+  guias: "Guías y trucos",
+  averias: "Averías y problemas",
+  experiencias: "Experiencias",
+  versiones: "Versiones",
+  documentacion: "Documentación",
+};
+
+const verificationLabels = {
+  confirmado: "Confirmado",
+  "varias-experiencias": "Varias experiencias",
+  "por-confirmar": "Por confirmar",
+  "experiencia-personal": "Experiencia personal",
+};
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articulos", ({ data }) => data.status === "publicado");
+  return Promise.all(
+    articles.map(async (article) => ({
+      params: { slug: article.id },
+      props: { article, rendered: await render(article) },
+    })),
+  );
+}
+
+const { article, rendered } = Astro.props;
+const { Content } = rendered;
+const { title, description, category, verification, publishedAt, updatedAt, photos } = article.data;
+const base = siteBase;
+---
+
+<BaseLayout
+  current="guides"
+  title={`${title} | MG ZS Hybrid Spain`}
+  description={description}
+>
+  <article class="shell">
+    <header class="page-hero">
+      <p class="breadcrumbs"><a href={base}>Inicio</a> / <a href={`${base}guias/`}>Guías</a> / {title}</p>
+      <p class="eyebrow">{categoryLabels[category]}</p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <div class="article-meta">
+        <span class="pill"><span class="pill-dot"></span>{verificationLabels[verification]}</span>
+        {publishedAt && <span class="pill">Publicado: {publishedAt.toLocaleDateString("es-ES")}</span>}
+        {updatedAt && <span class="pill">Actualizado: {updatedAt.toLocaleDateString("es-ES")}</span>}
+      </div>
+    </header>
+    <div class="article-body">
+      <Content />
+      {photos.length > 0 && (
+        <section aria-label="Fotografías del artículo">
+          {photos.map((photo) => (
+            <figure>
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            </figure>
+          ))}
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

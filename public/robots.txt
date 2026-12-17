@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://margendesigndigital.github.io/mg-zs-hybrid-spain/sitemap.xml

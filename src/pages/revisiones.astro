@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteBase } from "../utils/site";
 
 const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfmzpQ1XU22ihrxwQqrPDjAW0igwaFT5C2L28jrmw6FSCia1w";
 const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF";
+const base = siteBase;
 ---
 
 <BaseLayout
@@ -12,12 +14,12 @@ const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-4
 >
   <section class="page-hero">
     <div class="shell">
-      <p class="breadcrumbs"><a href="/">Inicio</a> / Revisiones</p>
+      <p class="breadcrumbs"><a href={base}>Inicio</a> / Revisiones</p>
       <p class="eyebrow">Información compartida por propietarios</p>
       <h1>¿Cuánto cuestan las<br />revisiones del MG?</h1>
       <p class="lead">
-        Cada factura o presupuesto que se comparte puede servir de referencia a otro propietario.
-        Consulta el informe y añade tu experiencia en el formulario original.
+        Cada precio que se comparte puede servir de referencia a otro propietario. Consulta el
+        informe y añade tu experiencia en el formulario original.
       </p>
     </div>
   </section>
@@ -33,11 +35,12 @@ const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-4
           </p>
         </article>
         <aside class="price-warning">
-          <strong>Importante: el formulario actual pide un presupuesto</strong>
+          <strong>El formulario lo llama “presupuesto”; las aportaciones son pagos realizados</strong>
           <p>
-            El campo publicado se llama “Precio Final” y su ayuda indica que se comparta el
-            presupuesto final. El recurso no permite distinguir de forma fiable entre un
-            presupuesto y una factura ya pagada. No interpretamos un presupuesto como un pago.
+            El campo publicado es “Precio Final” y su ayuda conserva la expresión “presupuesto
+            final”. El administrador confirma que las aportaciones corresponden al importe de
+            revisiones ya pagadas. El formulario no guarda un campo separado de verificación del
+            pago, así que esta distinción se basa en esa confirmación editorial.
           </p>
         </aside>
       </div>

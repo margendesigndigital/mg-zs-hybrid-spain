@@ -100,6 +100,8 @@ Campos publicados actualmente:
 
 No se ha encontrado en el formulario publico un campo que diferencie presupuesto de factura pagada.
 
+**Aclaracion posterior del administrador:** las aportaciones de precio son de revisiones ya pagadas, aunque el formulario conserva la palabra “presupuesto”. La web puede describirlas como importes pagados segun esta confirmacion editorial; no hay en el formulario un campo separado ni comprobante publico para verificar cada caso individual.
+
 ### Google Sheets
 
 La relacion exacta con la hoja de calculo no puede documentarse desde una pagina publica sin acceso al panel de Forms o al archivo. La ruta observable es:
@@ -188,7 +190,7 @@ Antes de una primera implementacion:
 5. decidir si se crea una categoria unica de mantenimiento o si se mantienen Hibrido y Gasolina;
 6. confirmar que el iframe de Google Forms y el embed de Looker siguen siendo compatibles;
 7. documentar el acceso al Google Sheet sin modificarlo;
-8. decidir como se distinguiran presupuestos y facturas pagadas, con autorizacion del administrador.
+8. mantener la aclaracion editorial sobre pagos realizados sin alterar el formulario; cualquier cambio a Google Forms requerira autorizacion expresa.
 
 ## 9. Decisiones pendientes
 

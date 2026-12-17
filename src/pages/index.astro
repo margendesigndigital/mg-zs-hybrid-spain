@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteBase } from "../utils/site";
+
+const base = siteBase;
 ---
 
 <BaseLayout>
@@ -14,8 +17,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           con tu MG ZS Hybrid+. Sin hablar en nombre de la marca: de usuario a usuario.
         </p>
         <div class="hero-actions">
-          <a class="button" href="/guias">Explorar guías <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="/revisiones">Ver precios de revisiones</a>
+          <a class="button" href={`${base}guias/`}>Explorar guías <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href={`${base}revisiones/`}>Ver precios de revisiones</a>
         </div>
         <div class="hero-stats" aria-label="Características del proyecto">
           <div><strong>De propietarios</strong><span>Experiencias de primera mano</span></div>
@@ -56,22 +59,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
       </div>
       <div class="category-grid">
-        <a class="category-card" href="/guias#guias">
+        <a class="category-card" href={`${base}guias/#guias`}>
           <span class="category-icon" aria-hidden="true">✳</span>
           <h3>Guías y trucos</h3>
           <p>Pequeñas ayudas para el uso cotidiano del coche.</p>
         </a>
-        <a class="category-card" href="/guias#problemas">
+        <a class="category-card" href={`${base}guias/#problemas`}>
           <span class="category-icon" aria-hidden="true">⌁</span>
           <h3>Averías y problemas</h3>
           <p>Lo que cuentan otros propietarios, con su contexto.</p>
         </a>
-        <a class="category-card" href="/guias#versiones">
+        <a class="category-card" href={`${base}guias/`}>
           <span class="category-icon" aria-hidden="true">⇄</span>
           <h3>Diferencias entre versiones</h3>
           <p>Comparativas MY24, MY26 y MY26.5 en preparación.</p>
         </a>
-        <a class="category-card" href="/revisiones">
+        <a class="category-card" href={`${base}revisiones/`}>
           <span class="category-icon" aria-hidden="true">€</span>
           <h3>Precios de revisiones</h3>
           <p>Consulta el informe actual y comparte tu precio.</p>
@@ -88,7 +91,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <h2>¿Cuánto cuestan las revisiones del MG?</h2>
           <p>Consulta el informe original de Looker Studio y, si quieres, aporta el precio de tu revisión en el formulario actual.</p>
         </div>
-        <a class="button" href="/revisiones">Consultar precios <span aria-hidden="true">↗</span></a>
+        <a class="button" href={`${base}revisiones/`}>Consultar precios <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -108,7 +111,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <h2>Contenido con su nivel de confianza a la vista</h2>
           <p>Separaremos lo confirmado de las experiencias y de aquello que aún queda por comprobar. La información personal de quienes participan no se publicará.</p>
         </div>
-        <a class="button button-secondary" href="/guias">Ver cómo organizamos las guías</a>
+        <a class="button button-secondary" href={`${base}guias/`}>Ver cómo organizamos las guías</a>
       </div>
     </div>
   </section>

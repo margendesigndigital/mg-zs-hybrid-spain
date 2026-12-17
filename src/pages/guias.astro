@@ -1,8 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteBase } from "../utils/site";
 
 const articles = await getCollection("articulos", ({ data }) => data.status === "publicado");
+const base = siteBase;
 const categories = {
   guias: "Guías y trucos",
   averias: "Averías y problemas",
@@ -19,7 +21,7 @@ const categories = {
 >
   <section class="page-hero">
     <div class="shell">
-      <p class="breadcrumbs"><a href="/">Inicio</a> / Guías</p>
+      <p class="breadcrumbs"><a href={base}>Inicio</a> / Guías</p>
       <p class="eyebrow">La biblioteca de la comunidad</p>
       <h1>Guías y experiencias</h1>
       <p class="lead">
@@ -42,7 +44,7 @@ const categories = {
           {articles.map((article) => (
             <a
               class="article-card"
-              href={`/articulos/${article.id}/`}
+              href={`${base}articulos/${article.id}/`}
               data-search={`${article.data.title} ${article.data.description} ${categories[article.data.category]} ${article.data.verification}`.toLocaleLowerCase("es")}
             >
               <div class="article-art" aria-hidden="true"><span>✳</span></div>

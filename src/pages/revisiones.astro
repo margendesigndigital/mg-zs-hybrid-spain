@@ -4,6 +4,7 @@ import { siteBase } from "../utils/site";
 
 const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfmzpQ1XU22ihrxwQqrPDjAW0igwaFT5C2L28jrmw6FSCia1w";
 const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF";
+const gasolineReportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/p_2d24evan1d";
 const base = siteBase;
 ---
 
@@ -49,8 +50,8 @@ const base = siteBase;
         <div class="embed-head">
           <div>
             <p class="eyebrow">Informe original</p>
-            <h2 id="report-heading">Precios compartidos</h2>
-            <p>El informe de Looker Studio se mantiene conectado mediante su inserción original.</p>
+            <h2 id="report-heading">Precios de revisiones del híbrido</h2>
+            <p>Se conserva la vista original de Looker Studio para el modelo híbrido.</p>
           </div>
           <a class="button button-secondary" href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF" target="_blank" rel="noopener noreferrer">Abrir informe ↗</a>
         </div>
@@ -58,7 +59,7 @@ const base = siteBase;
           <iframe
             class="looker-frame"
             src={reportUrl}
-            title="Informe de Looker Studio: Presupuesto MG ZS Hybrid+ y Gasolina"
+            title="Informe de Looker Studio: revisiones del MG ZS Hybrid+"
             loading="lazy"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
@@ -68,6 +69,35 @@ const base = siteBase;
             <a href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF" target="_blank" rel="noopener noreferrer">Verlo en Looker Studio ↗</a>
           </div>
         </div>
+      </section>
+
+      <section class="embed-section" aria-labelledby="gasoline-heading">
+        <div class="embed-head" style="margin-top: 32px">
+          <div>
+            <p class="eyebrow">Informe original</p>
+            <h2 id="gasoline-heading">Precios de revisiones de gasolina</h2>
+            <p>Esta es la segunda vista que estaba integrada en la web original.</p>
+          </div>
+          <a class="button button-secondary" href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/p_2d24evan1d" target="_blank" rel="noopener noreferrer">Abrir informe ↗</a>
+        </div>
+        <div class="embed-card">
+          <iframe
+            class="looker-frame"
+            src={gasolineReportUrl}
+            title="Informe de Looker Studio: revisiones del MG ZS de gasolina"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div class="embed-fallback">
+            <span>¿No se muestra el informe en tu navegador?</span>
+            <a href="https://datastudio.google.com/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/p_2d24evan1d" target="_blank" rel="noopener noreferrer">Verlo en Looker Studio ↗</a>
+          </div>
+        </div>
+        <p class="privacy-note">
+          La página original advierte que algunos precios de segundas revisiones pueden incluir
+          el cambio de bujías. Confirma qué operaciones incluye cada importe antes de compararlos.
+        </p>
       </section>
 
       <section class="embed-section" id="formulario" aria-labelledby="form-heading">

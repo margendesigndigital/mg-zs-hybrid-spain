@@ -38,10 +38,12 @@ No añadir datos personales de quienes aportan experiencias a los artículos pú
 
 ## Integraciones de revisiones
 
-La página `/revisiones` integra el informe original de Looker Studio y el Google Form actual, además de enlaces alternativos para abrirlos directamente. No modificar identificadores, fuentes ni conexiones de Google Forms, Sheets o Looker Studio sin autorización del administrador.
+La página `/revisiones` integra las dos vistas originales de Looker Studio (híbrido y gasolina) y el Google Form actual, además de enlaces alternativos para abrirlos directamente. No modificar identificadores, fuentes ni conexiones de Google Forms, Sheets o Looker Studio sin autorización del administrador.
 
 El número de respuestas no se muestra porque no se ha podido obtener de forma fiable. Aunque el formulario conserva la etiqueta “presupuesto”, el administrador confirma que las aportaciones corresponden a revisiones ya pagadas. La página lo aclara como una confirmación editorial, no como una validación independiente de cada factura.
 
-## Estado
+## Estado de la migración
 
-Esta primera versión es un prototipo navegable. Los contenidos originales se migrarán tras revisión y aprobación editorial. La auditoría inicial está en [`AUDITORIA.md`](./AUDITORIA.md).
+Se han recuperado 15 borradores Markdown de las páginas de ayuda, enlaces, accesorios y checklist, y las imágenes públicas asociadas se han copiado a `public/images/original/`. Todos siguen en `pendiente-revision`, por lo que no aparecen en la web hasta que el administrador los revise y cambie su estado a `publicado`.
+
+La auditoría inicial y el inventario de las integraciones están en [`AUDITORIA.md`](./AUDITORIA.md). No se ha accedido ni se ha cambiado la hoja de cálculo de Google.

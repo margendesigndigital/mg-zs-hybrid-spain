@@ -30,7 +30,7 @@ export async function getStaticPaths() {
 
 const { article, rendered } = Astro.props;
 const { Content } = rendered;
-const { title, description, category, verification, publishedAt, updatedAt, photos } = article.data;
+const { title, description, category, verification, publishedAt, updatedAt, photos, source } = article.data;
 const base = siteBase;
 ---
 
@@ -57,12 +57,17 @@ const base = siteBase;
         <section aria-label="Fotografías del artículo">
           {photos.map((photo) => (
             <figure>
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              <img
+                src={photo.src.startsWith("http") ? photo.src : `${base}${photo.src.replace(/^\/+/, "")}`}
+                alt={photo.alt}
+                loading="lazy"
+              />
               {photo.caption && <figcaption>{photo.caption}</figcaption>}
             </figure>
           ))}
         </section>
       )}
+      {source && <p class="privacy-note">Fuente: <a href={source} target="_blank" rel="noopener noreferrer">página original</a>.</p>}
     </div>
   </article>
 </BaseLayout>

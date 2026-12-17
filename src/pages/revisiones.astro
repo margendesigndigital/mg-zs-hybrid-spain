@@ -5,27 +5,11 @@ import { siteBase } from "../utils/site";
 const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfmzpQ1XU22ihrxwQqrPDjAW0igwaFT5C2L28jrmw6FSCia1w";
 const reportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/zzIrF";
 const gasolineReportUrl = "https://datastudio.google.com/embed/reporting/252ee107-b658-493b-a76f-d30b590d6fcd/page/p_2d24evan1d";
-const currentChecklistSheets = [
-  {
-    src: "https://sites.google.com/sitesv-images-rt/APXyLQekOuGixt0lh0R3ljOWtBcAJdPMvpciKDw4D2yuuYec5qkhWfoeHxK4vcPjbCdNIIolFiE2Mi2uexpxmm4E3f7arsBqj-7Gg0Pyvenu1EIOk0vT8mDzEZMqZd7mLF3Dh1_HWSeyf_8QOlX0VLUib8JBEiyKglWT1LYmE34Y3cNAah0xCvMAaoe1xl11=w16383",
-    alt: "Primera hoja del checklist actual de mantenimiento del vehículo.",
-    label: "Hoja 1 de 3",
-  },
-  {
-    src: "https://sites.google.com/sitesv-images-rt/APXyLQeHK6I6RiLjl90KR0mq68y3ZgicUWW8R76RTDJnvhHh5R8uE9D7X5nkkxHWPpb3uX7tpkcb_w-Xboobb4bFFqyH9YWwreGzwCCVXtchwPrJt8qKYdRjLNC6ozMHKt3nT_LFO4pYdD_dLjBt2It-eiFhKA707DrAXO84_RETm-12Co4akpNfgs8iJSUfvE8=w16383",
-    alt: "Segunda hoja del checklist actual de mantenimiento del vehículo.",
-    label: "Hoja 2 de 3",
-  },
-  {
-    src: "https://sites.google.com/sitesv-images-rt/APXyLQfmin_pgKXcb8DTkparTnRSFCVO9ApP7VdK3XBKu1oPffks5wnrWq_JuEVlthZndbbhk8I40bmu2wjeygAssYlmxPl86mpc25sT0O8kr8W-4oAcQN15PgLsVN2pVo_9bbmQFmdXXIXUVPbaiMmcS-RGXdG6u-ePOTMK0DESqjIh_iE47UtiCo_vcQ9eH8E=w16383",
-    alt: "Tercera hoja del checklist actual de mantenimiento del vehículo.",
-    label: "Hoja 3 de 3",
-  },
-];
 const previousChecklistSheet = {
   src: `${siteBase}images/original/checklist-original.png`,
   alt: "Hoja de mantenimiento del vehículo correspondiente al checklist anterior.",
 };
+const originalChecklistUrl = "https://sites.google.com/view/mg-zs-hybrid-spain/mantenimientos/checklist";
 const base = siteBase;
 ---
 
@@ -43,6 +27,7 @@ const base = siteBase;
         Cada precio que se comparte puede servir de referencia a otro propietario. Consulta el
         informe y añade tu experiencia en el formulario original.
       </p>
+      <a class="button button-secondary maintenance-shortcut" href="#checklist">Ver hojas de mantenimiento ↓</a>
     </div>
   </section>
   <section class="section" style="padding-top: 0">
@@ -126,7 +111,7 @@ const base = siteBase;
           <div>
             <p class="eyebrow">Mantenimiento del vehículo</p>
             <h2 id="checklist-heading">Hojas de mantenimiento</h2>
-            <p>Consulta las dos versiones del checklist que se conservaban en la web original.</p>
+            <p>Accede al checklist actual y consulta la hoja de la versión anterior.</p>
           </div>
         </div>
         <aside class="price-warning maintenance-warning">
@@ -136,21 +121,13 @@ const base = siteBase;
             siempre el manual de tu vehículo y confirma el plan aplicable con tu taller.
           </p>
         </aside>
-        <p class="privacy-note">
-          Si alguna imagen no se carga, puedes
-          <a href="https://sites.google.com/view/mg-zs-hybrid-spain/mantenimientos/checklist" target="_blank" rel="noopener noreferrer">abrir el checklist en la página original ↗</a>.
-        </p>
         <div class="maintenance-version">
           <h3>Checklist actual</h3>
-          <div class="maintenance-gallery">
-            {currentChecklistSheets.map((sheet) => (
-              <figure class="maintenance-sheet">
-                <a href={sheet.src} target="_blank" rel="noopener noreferrer">
-                  <img src={sheet.src} alt={sheet.alt} loading="lazy" />
-                </a>
-                <figcaption>{sheet.label}</figcaption>
-              </figure>
-            ))}
+          <div class="maintenance-access">
+            <p>La versión actual contiene tres hojas y sigue disponible en la página original.</p>
+            <a class="button" href={originalChecklistUrl} target="_blank" rel="noopener noreferrer">
+              Abrir checklist actual (3 hojas) ↗
+            </a>
           </div>
         </div>
         <div class="maintenance-version">
@@ -159,13 +136,14 @@ const base = siteBase;
             <a href={previousChecklistSheet.src} target="_blank" rel="noopener noreferrer">
               <img src={previousChecklistSheet.src} alt={previousChecklistSheet.alt} loading="lazy" />
             </a>
-            <figcaption>Versión anterior de la hoja de mantenimiento.</figcaption>
+            <figcaption>
+              Versión anterior de la hoja de mantenimiento. <a href={previousChecklistSheet.src} target="_blank" rel="noopener noreferrer">Abrir en tamaño completo ↗</a>
+            </figcaption>
           </figure>
         </div>
         <p class="privacy-note">
-          La página original recogía una observación de propietarios sobre el cambio de bujías a
-          los 60.000 km. No es una indicación oficial: consulta el intervalo aplicable al vehículo
-          con el manual y el taller.
+          La hoja anterior incluye una observación de propietarios sobre el cambio de bujías a los
+          60.000 km. No es una indicación oficial: consulta el intervalo aplicable con el manual y el taller.
         </p>
       </section>
 

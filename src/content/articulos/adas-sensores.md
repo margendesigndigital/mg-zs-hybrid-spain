@@ -2,7 +2,7 @@
 title: "Desactivación de sensores ADAS"
 description: "Texto recuperado de la guía de ayuda original; pendiente de revisión antes de publicarse."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

@@ -30,7 +30,7 @@ export async function getStaticPaths() {
 
 const { article, rendered } = Astro.props;
 const { Content } = rendered;
-const { title, description, category, verification, publishedAt, updatedAt, photos, source } = article.data;
+const { title, description, category, verification, publishedAt, updatedAt, photos, source, pendingInfo } = article.data;
 const base = siteBase;
 ---
 
@@ -52,6 +52,14 @@ const base = siteBase;
       </div>
     </header>
     <div class="article-body">
+      {pendingInfo.length > 0 && (
+        <aside class="price-warning article-pending" aria-label="Información pendiente de confirmar">
+          <strong>Información pendiente de confirmar</strong>
+          <ul>
+            {pendingInfo.map((item) => <li>{item}</li>)}
+          </ul>
+        </aside>
+      )}
       <Content />
       {photos.length > 0 && (
         <section aria-label="Fotografías del artículo">

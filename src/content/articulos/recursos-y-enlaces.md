@@ -2,7 +2,7 @@
 title: "Enlaces y recursos para propietarios"
 description: "Contactos, documentación, asistencia y recursos que figuraban en la página original."
 category: "documentacion"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/enlaces"
 pendingInfo:

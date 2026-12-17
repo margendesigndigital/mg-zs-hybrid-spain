@@ -44,6 +44,6 @@ El número de respuestas no se muestra porque no se ha podido obtener de forma f
 
 ## Estado de la migración
 
-Se han recuperado 15 borradores Markdown de las páginas de ayuda, enlaces, accesorios y checklist, y las imágenes públicas asociadas se han copiado a `public/images/original/`. Todos siguen en `pendiente-revision`, por lo que no aparecen en la web hasta que el administrador los revise y cambie su estado a `publicado`.
+Se han recuperado y publicado 15 artículos Markdown de las páginas de ayuda, enlaces, accesorios y checklist, y las imágenes públicas asociadas se han copiado a `public/images/original/`. Cada artículo conserva su nivel de verificación y muestra al lector la información pendiente de confirmar. Para retirar un artículo de la web, cambia su estado a `pendiente-revision`.
 
 La auditoría inicial y el inventario de las integraciones están en [`AUDITORIA.md`](./AUDITORIA.md). No se ha accedido ni se ha cambiado la hoja de cálculo de Google.

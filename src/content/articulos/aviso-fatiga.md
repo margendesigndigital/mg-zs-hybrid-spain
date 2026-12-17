@@ -2,7 +2,7 @@
 title: "Desactivación del aviso de cansancio"
 description: "Texto recuperado de la guía original sobre la alerta de fatiga; pendiente de comprobar."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

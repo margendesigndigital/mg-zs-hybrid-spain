@@ -2,7 +2,7 @@
 title: "Llaves dentro del vehículo"
 description: "Situación descrita en la ayuda original sobre el cierre del coche con las llaves en el habitáculo."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

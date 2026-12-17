@@ -2,7 +2,7 @@
 title: "Solicitud de baja de Mutua Madrileña"
 description: "Enlaces y pasos incluidos en la ayuda original para solicitar la baja de una póliza."
 category: "documentacion"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

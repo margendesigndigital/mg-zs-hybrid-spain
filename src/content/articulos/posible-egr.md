@@ -2,7 +2,7 @@
 title: "Mensaje de error: posible EGR"
 description: "Nota de la guía original sobre un mensaje de error y la válvula EGR; pendiente de verificación."
 category: "averias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

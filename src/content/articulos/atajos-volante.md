@@ -2,7 +2,7 @@
 title: "Asignar accesos directos en el volante"
 description: "Opciones de los botones del volante descritas en la guía original; pendiente de revisión por acabado."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

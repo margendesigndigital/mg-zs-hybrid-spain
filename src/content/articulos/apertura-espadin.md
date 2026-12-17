@@ -2,7 +2,7 @@
 title: "Abrir el vehículo con el espadín"
 description: "Pasos descritos en la ayuda original para acceder a la cerradura con la llave mecánica."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

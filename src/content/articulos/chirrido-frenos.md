@@ -2,7 +2,7 @@
 title: "Chirrido en las pastillas de freno"
 description: "Posibles explicaciones mencionadas por usuarios en la guía original; pendientes de contraste."
 category: "averias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

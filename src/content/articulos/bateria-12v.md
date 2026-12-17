@@ -2,7 +2,7 @@
 title: "Vehículo sin batería de 12 V"
 description: "Procedimiento copiado de la ayuda original; requiere revisión técnica antes de publicarse."
 category: "averias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

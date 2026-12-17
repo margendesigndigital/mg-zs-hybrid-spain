@@ -2,7 +2,7 @@
 title: "Protocolo de aparcamiento"
 description: "Secuencia de aparcamiento recogida en la guía original; pendiente de verificar con el manual."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

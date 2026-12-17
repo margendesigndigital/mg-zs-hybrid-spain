@@ -2,7 +2,7 @@
 title: "Accesorios recomendados por propietarios"
 description: "Catálogo y comentarios migrados de la página original de accesorios; son recomendaciones comunitarias, no oficiales."
 category: "experiencias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "varias-experiencias"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/accesorios"
 pendingInfo:

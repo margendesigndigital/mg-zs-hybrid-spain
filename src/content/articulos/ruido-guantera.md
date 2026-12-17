@@ -2,7 +2,7 @@
 title: "Ruido cerca de la guantera"
 description: "Experiencia comunicada por usuarios en la página original; pendiente de contrastar."
 category: "averias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

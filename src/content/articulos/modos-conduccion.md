@@ -2,7 +2,7 @@
 title: "Modos de conducción y regeneración"
 description: "Descripción de modos y recomendaciones de uso recogidas en la guía original; pendiente de contraste."
 category: "guias"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/ayuda"
 pendingInfo:

@@ -2,7 +2,7 @@
 title: "Checklist de revisiones"
 description: "Nota e imagen del checklist de mantenimiento conservadas desde la página original."
 category: "documentacion"
-status: "pendiente-revision"
+status: "publicado"
 verification: "por-confirmar"
 source: "https://sites.google.com/view/mg-zs-hybrid-spain/mantenimientos/checklist"
 pendingInfo:

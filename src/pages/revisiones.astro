@@ -124,11 +124,22 @@ const base = siteBase;
         <div class="maintenance-version">
           <h3>Checklist actual</h3>
           <div class="maintenance-access">
-            <p>La versión actual contiene tres hojas y sigue disponible en la página original.</p>
-            <a class="button" href={originalChecklistUrl} target="_blank" rel="noopener noreferrer">
-              Abrir checklist actual (3 hojas) ↗
+            <p>Las tres hojas de la versión actual están disponibles juntas en este PDF.</p>
+            <a class="button" href={`${base}documents/checklist-actual.pdf`} target="_blank" rel="noopener noreferrer">
+              Abrir checklist actual (PDF) ↗
             </a>
           </div>
+          <div class="maintenance-pdf">
+            <iframe
+              src={`${base}documents/checklist-actual.pdf`}
+              title="Checklist actual de mantenimiento del MG ZS Hybrid+, tres páginas"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="privacy-note">
+            ¿No se muestra el documento? <a href={`${base}documents/checklist-actual.pdf`} download>Descargar PDF</a>.
+            <a href={originalChecklistUrl} target="_blank" rel="noopener noreferrer">Ver página original ↗</a>
+          </p>
         </div>
         <div class="maintenance-version">
           <h3>Checklist anterior</h3>
